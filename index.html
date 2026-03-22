@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexara – Next Adventure Era</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+/* ══════════════════════════════════════
+   NEXARA — NATURE GREEN PALETTE
+   Deep Forest · Emerald · Lime · Earth
+══════════════════════════════════════ */
+:root {
+  --deep:     #071a0c;
+  --forest:   #0d3318;
+  --green1:   #1a5c32;
+  --green2:   #2d9e5a;
+  --lime:     #4dc882;
+  --lime-lt:  #7ee8a8;
+  --seafoam:  #b8f0d0;
+  --mint:     #dff7eb;
+  --earth:    #7a5218;
+  --bark:     #4a3010;
+  --amber:    #f59e0b;
+  --sunrise:  #ff6b35;
+  --sun-dk:   #d94e18;
+  --white:    #ffffff;
+  --cream:    #f0faf4;
+  --s1:       #ffffff;
+  --s2:       #eaf7ef;
+  --s3:       #d4f0df;
+  --txt:      #071a0c;
+  --txt2:     #1a4428;
+  --txt3:     #3d7a54;
+  --txt4:     #72b08a;
+  --bdr:      rgba(45,158,90,0.13);
+  --bdr2:     rgba(45,158,90,0.24);
+  --bdr3:     rgba(45,158,90,0.38);
+  --sh1: 0 2px 8px  rgba(7,26,12,0.07);
+  --sh2: 0 6px 22px rgba(7,26,12,0.11);
+  --sh3: 0 14px 48px rgba(7,26,12,0.16);
+  --sh4: 0 30px 90px rgba(7,26,12,0.22);
+  --r1:8px;--r2:14px;--r3:20px;--r4:30px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--txt);min-height:100vh;overflow-x:hidden;}
+
+/* ══ NAVBAR ══ */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(7,26,12,0.96);
+  backdrop-filter:blur(28px);
+  height:68px;display:flex;align-items:center;
+  padding:0 56px;
+  border-bottom:1px solid rgba(77,200,130,0.12);
+  box-shadow:0 4px 40px rgba(0,0,0,0.4);
+}
+.n-logo{display:flex;align-items:center;gap:12px;cursor:pointer;margin-right:48px;flex-shrink:0;}
+.n-icon{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,var(--lime),var(--green2));
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 18px rgba(77,200,130,0.55);
+}
+.n-icon::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.22),transparent);}
+.n-icon-txt{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:white;position:relative;z-index:1;letter-spacing:-1px;}
+.n-brand{display:flex;flex-direction:column;gap:0;}
+.n-name{font-family:'Syne',sans-serif;font-weight:800;font-size:20px;color:white;letter-spacing:-.5px;line-height:1;}
+.n-tag{font-size:9.5px;color:var(--lime-lt);font-weight:500;letter-spacing:.8px;text-transform:uppercase;margin-top:1px;}
+.n-links{display:flex;align-items:center;gap:2px;flex:1;}
+.nb{padding:8px 18px;border-radius:50px;border:none;background:transparent;color:rgba(255,255,255,0.42);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.nb:hover{color:white;background:rgba(77,200,130,0.1);}
+.nb.active{color:var(--lime-lt);background:rgba(77,200,130,0.13);}
+.n-right{display:flex;align-items:center;gap:12px;margin-left:auto;}
+.n-ghost{padding:9px 20px;border-radius:50px;cursor:pointer;background:transparent;border:1px solid rgba(77,200,130,0.3);color:var(--seafoam);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;transition:all .2s;}
+.n-ghost:hover{border-color:var(--lime);color:white;}
+.n-cta{padding:10px 26px;border-radius:50px;border:none;cursor:pointer;background:linear-gradient(135deg,var(--sunrise),var(--sun-dk));color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;box-shadow:0 4px 18px rgba(255,107,53,0.45);transition:all .2s;}
+.n-cta:hover{transform:translateY(-1px);box-shadow:0 6px 26px rgba(255,107,53,0.6);}
+
+/* SCREENS */
+.screen{display:none;min-height:calc(100vh - 68px);padding-top:68px;animation:fadeUp .3s ease;}
+.screen.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ══════════════════════════════════════
+   HERO — VIDEO BACKGROUND
+══════════════════════════════════════ */
+.hero{
+  position:relative;overflow:hidden;
+  min-height:600px;padding:80px 60px 96px;
+  background:var(--deep);
+}
+
+/* VIDEO BACKGROUND CONTAINER */
+.hero-video-wrap{
+  position:absolute;inset:0;z-index:0;
+  overflow:hidden;
+}
+.hero-video-wrap iframe,
+.hero-video-wrap video{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  min-width:100%;min-height:100%;
+  width:auto;height:auto;
+  pointer-events:none;
+  border:none;
+}
+/* Dark green nature overlay on top of video */
+.hero-overlay{
+  position:absolute;inset:0;z-index:1;
+  background:
+    linear-gradient(160deg,
+      rgba(7,26,12,0.82) 0%,
+      rgba(13,51,24,0.72) 35%,
+      rgba(13,51,24,0.55) 65%,
+      rgba(7,26,12,0.78) 100%);
+}
+/* Extra bottom fade */
+.hero-overlay-btm{
+  position:absolute;bottom:0;left:0;right:0;z-index:2;
+  height:120px;
+  background:linear-gradient(to top,var(--cream),transparent);
+}
+/* Subtle green grid */
+.hero-grid{
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(77,200,130,0.04) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(77,200,130,0.04) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+/* Canvas on top of everything for wave/ripple effects */
+#riverCanvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;z-index:3;opacity:0.55;
+}
+.hero-bigword{
+  position:absolute;right:-15px;bottom:-55px;z-index:3;
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:260px;line-height:1;color:rgba(77,200,130,0.04);
+  pointer-events:none;user-select:none;letter-spacing:-8px;
+}
+.hero-content{position:relative;z-index:4;max-width:700px;}
+.nexara-pill{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(77,200,130,0.12);
+  border:1px solid rgba(77,200,130,0.24);
+  padding:8px 20px;border-radius:50px;margin-bottom:28px;
+}
+.np-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:13px;color:var(--lime-lt);letter-spacing:.5px;}
+.np-sep{width:1px;height:14px;background:rgba(77,200,130,0.32);}
+.np-tag{font-size:11px;font-weight:500;color:rgba(255,255,255,0.46);letter-spacing:.3px;}
+.np-dot{width:6px;height:6px;background:var(--lime);border-radius:50%;animation:blink 2s infinite;margin-left:2px;}
+@keyframes blink{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(77,200,130,.5);}50%{opacity:.3;}}
+.hero-era{display:inline-flex;align-items:center;gap:8px;background:rgba(77,200,130,0.1);border:1px solid rgba(77,200,130,0.18);padding:5px 14px;border-radius:6px;margin-bottom:4px;font-size:12px;font-weight:700;color:var(--lime-lt);letter-spacing:2px;text-transform:uppercase;}
+h1.hero-h1{font-family:'Syne',sans-serif;font-size:68px;font-weight:800;line-height:1.0;letter-spacing:-2.5px;color:white;margin-bottom:18px;}
+h1.hero-h1 .g1{background:linear-gradient(135deg,var(--lime) 0%,var(--lime-lt) 50%,#b8ffda 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-p{font-size:17px;color:rgba(255,255,255,0.48);line-height:1.72;font-weight:300;margin-bottom:42px;max-width:560px;}
+.hero-p strong{color:rgba(255,255,255,0.78);font-weight:500;}
+.hero-search{display:flex;align-items:stretch;background:rgba(255,255,255,0.09);border:1px solid rgba(77,200,130,0.22);border-radius:var(--r4);overflow:hidden;backdrop-filter:blur(24px);max-width:640px;box-shadow:0 10px 48px rgba(0,0,0,0.28),inset 0 1px 0 rgba(255,255,255,0.08);}
+.hs-in{flex:1;background:transparent;border:none;outline:none;padding:18px 24px;color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:14.5px;}
+.hs-in::placeholder{color:rgba(255,255,255,0.28);}
+.hs-div{width:1px;background:rgba(77,200,130,0.18);flex-shrink:0;}
+.hs-sel{background:transparent;border:none;outline:none;padding:18px 16px;color:rgba(255,255,255,0.44);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;cursor:pointer;flex-shrink:0;}
+.hs-sel option{background:var(--forest);color:white;}
+.hs-btn{background:linear-gradient(135deg,var(--lime),var(--green2));border:none;padding:16px 32px;cursor:pointer;color:white;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;transition:all .2s;white-space:nowrap;box-shadow:inset 0 1px 0 rgba(255,255,255,0.15);}
+.hs-btn:hover{background:linear-gradient(135deg,var(--lime-lt),var(--lime));}
+.hero-stats{position:absolute;right:60px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:4;}
+.hst{background:rgba(255,255,255,0.06);border:1px solid rgba(77,200,130,0.18);border-radius:var(--r3);padding:20px 28px;min-width:178px;backdrop-filter:blur(18px);transition:transform .2s,background .2s,border-color .2s;}
+.hst:hover{transform:translateX(-7px);background:rgba(77,200,130,0.1);border-color:rgba(77,200,130,0.32);}
+.hst-n{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:var(--lime-lt);line-height:1;}
+.hst-l{font-size:12px;color:rgba(255,255,255,0.36);margin-top:6px;}
+
+/* RIBBON */
+.ribbon{background:var(--forest);border-bottom:1px solid rgba(77,200,130,0.1);padding:0 60px;display:flex;align-items:center;overflow-x:auto;scrollbar-width:none;}
+.ribbon::-webkit-scrollbar{display:none;}
+.ri{display:flex;align-items:center;gap:9px;padding:13px 22px;white-space:nowrap;font-size:12.5px;font-weight:500;color:rgba(255,255,255,0.4);border-right:1px solid rgba(255,255,255,0.055);flex-shrink:0;}
+.ri-ic{width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;}
+.rg{background:rgba(45,158,90,0.25);}
+.rl{background:rgba(77,200,130,0.2);}
+.ro{background:rgba(255,107,53,0.16);}
+
+/* ══ DISCOVER BODY ══ */
+.disc{background:var(--cream);padding:40px 60px 72px;}
+.frow{display:flex;align-items:center;gap:10px;margin-bottom:34px;flex-wrap:wrap;}
+.fl{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;color:var(--txt4);text-transform:uppercase;letter-spacing:.7px;margin-right:4px;}
+.chip{padding:9px 20px;border-radius:50px;border:1.5px solid var(--bdr2);background:var(--s1);color:var(--txt2);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;transition:all .2s;box-shadow:var(--sh1);}
+.chip:hover{border-color:var(--lime);color:var(--green1);transform:translateY(-2px);box-shadow:var(--sh2);}
+.chip.on{background:linear-gradient(135deg,var(--green1),var(--forest));color:white;border-color:transparent;box-shadow:0 4px 18px rgba(26,92,50,0.32);}
+.chip.pk{border-color:rgba(201,77,110,0.28);color:#993556;}
+.chip.pk.on{background:linear-gradient(135deg,#6b1530,#993556);color:white;border-color:transparent;}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:26px;}
+.st{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--txt);}
+.sc{font-size:13px;color:var(--txt4);}
+
+/* ── CARDS ── */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+@media(max-width:1200px){.grid{grid-template-columns:repeat(2,1fr);}}
+.tcard{background:var(--s1);border-radius:var(--r3);overflow:hidden;border:1px solid var(--bdr);box-shadow:var(--sh2);cursor:pointer;transition:transform .25s,box-shadow .25s;display:flex;flex-direction:column;}
+.tcard:hover{transform:translateY(-7px);box-shadow:var(--sh4);}
+.tcard:active{transform:scale(.98);}
+.ci{height:210px;position:relative;overflow:hidden;display:flex;align-items:flex-end;}
+.ci-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:108px;opacity:.13;}
+.ci-g{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,26,12,.92) 0%,transparent 60%);}
+.ci-c{position:relative;z-index:1;padding:16px 18px;width:100%;}
+.ci-t{display:inline-block;padding:4px 11px;border-radius:6px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;margin-bottom:7px;}
+.ci-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:white;line-height:1.15;}
+.ci-loc{font-size:12.5px;color:rgba(255,255,255,0.55);margin-top:4px;}
+.cb{padding:18px 18px 20px;flex:1;display:flex;flex-direction:column;gap:14px;}
+.pr{display:flex;justify-content:space-between;align-items:center;}
+.price{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;color:var(--txt);}
+.price sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:400;color:var(--txt4);vertical-align:baseline;}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;gap:4px;padding:4px 11px;border-radius:6px;font-size:11px;font-weight:700;}
+.bg{background:rgba(45,158,90,0.1);color:var(--green1);border:1px solid rgba(45,158,90,0.22);}
+.bl{background:rgba(77,200,130,0.1);color:var(--green2);border:1px solid rgba(77,200,130,0.22);}
+.bo{background:rgba(255,107,53,0.12);color:#b83510;border:1px solid rgba(255,107,53,0.24);}
+.br{background:#fce8f0;color:#6b1530;border:1px solid #f5c0d2;}
+.brd{background:#fde6e2;color:#9e1f10;border:1px solid #f5b8b0;}
+.ba{background:rgba(245,158,11,0.1);color:#92600a;border:1px solid rgba(245,158,11,0.22);}
+
+.gbw{}.gbl{display:flex;justify-content:space-between;font-size:12px;color:var(--txt3);margin-bottom:5px;}
+.gb{height:6px;border-radius:3px;background:rgba(45,158,90,0.1);overflow:hidden;}
+.gbf{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green2),var(--lime));}
+.ccta{width:100%;border:none;padding:13px;border-radius:var(--r2);cursor:pointer;background:linear-gradient(135deg,var(--sunrise),var(--sun-dk));color:white;font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-top:auto;box-shadow:0 4px 16px rgba(255,107,53,0.3);transition:all .2s;}
+.ccta:hover{transform:translateY(-1px);box-shadow:0 6px 24px rgba(255,107,53,0.46);}
+
+/* ══ DETAIL ══ */
+.det-layout{display:grid;grid-template-columns:1fr 400px;min-height:calc(100vh - 68px);}
+.det-main{overflow-y:auto;}
+.det-sb{position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;background:var(--s1);border-left:1px solid var(--bdr);box-shadow:-6px 0 32px rgba(7,26,12,0.07);}
+.det-hero{background:var(--deep);padding:56px 60px 68px;position:relative;overflow:hidden;}
+.det-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 78% 40%,rgba(45,158,90,0.12) 0%,transparent 50%),radial-gradient(ellipse at 12% 78%,rgba(77,200,130,0.09) 0%,transparent 45%);}
+.det-hero::after{content:'⛰';position:absolute;right:-10px;top:50%;transform:translateY(-50%);font-size:240px;opacity:.035;pointer-events:none;}
+.back-b{display:inline-flex;align-items:center;gap:7px;background:rgba(77,200,130,0.08);border:1px solid rgba(77,200,130,0.2);color:rgba(255,255,255,0.5);font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;padding:7px 16px 7px 10px;border-radius:50px;cursor:pointer;margin-bottom:24px;transition:all .2s;width:fit-content;position:relative;z-index:1;}
+.back-b:hover{color:var(--lime-lt);background:rgba(77,200,130,0.14);}
+.det-ey{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--lime-lt);text-transform:uppercase;margin-bottom:10px;position:relative;z-index:1;}
+.det-h{font-family:'Syne',sans-serif;font-size:52px;font-weight:800;line-height:1.04;letter-spacing:-1.2px;margin-bottom:8px;position:relative;z-index:1;background:linear-gradient(135deg,#fff,rgba(255,255,255,0.72));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.det-pv{font-size:14px;color:rgba(255,255,255,0.38);margin-bottom:28px;position:relative;z-index:1;}
+.det-meta{display:flex;border-radius:var(--r2);overflow:hidden;border:1px solid rgba(77,200,130,0.1);background:rgba(255,255,255,0.04);position:relative;z-index:1;}
+.dm{flex:1;padding:18px 12px;text-align:center;}
+.dm+.dm{border-left:1px solid rgba(77,200,130,0.09);}
+.dm-v{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;color:white;}
+.dm-l{font-size:10.5px;color:rgba(255,255,255,0.3);margin-top:4px;}
+.det-body{padding:46px 60px 64px;background:var(--cream);}
+.slbl{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--txt4);display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.slbl::after{content:'';flex:1;height:1px;background:var(--bdr);}
+
+/* GLASSMORPHISM VET CARDS — green tones */
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:40px;}
+.vc{padding:18px;border-radius:var(--r2);display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,0.7);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border:1px solid rgba(255,255,255,0.9);box-shadow:0 4px 26px rgba(7,26,12,0.08),inset 0 1px 0 rgba(255,255,255,0.95);transition:transform .2s,box-shadow .2s;}
+.vc:hover{transform:translateY(-3px);box-shadow:0 10px 38px rgba(7,26,12,0.14),inset 0 1px 0 rgba(255,255,255,0.95);}
+.vc.g{background:rgba(212,244,226,0.78);border-color:rgba(100,210,148,0.6);}
+.vc.l{background:rgba(228,248,236,0.78);border-color:rgba(126,232,168,0.55);}
+.vc.w{background:rgba(255,248,230,0.82);border-color:rgba(255,200,120,0.68);}
+.vi{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.vi.g{background:linear-gradient(135deg,var(--lime),var(--green2));color:white;}
+.vi.l{background:linear-gradient(135deg,var(--green2),var(--green1));color:white;}
+.vi.w{background:linear-gradient(135deg,#f09828,#c87010);color:white;}
+.vt{font-size:14px;font-weight:600;color:var(--txt);}
+.vs{font-size:11.5px;color:var(--txt3);margin-top:3px;line-height:1.45;}
+.vbdg{margin-left:auto;flex-shrink:0;align-self:flex-start;padding:3px 10px;border-radius:5px;font-size:10px;font-weight:700;text-transform:uppercase;}
+.vbdg.g{background:rgba(45,158,90,0.14);color:var(--green1);}
+.vbdg.l{background:rgba(77,200,130,0.14);color:var(--green2);}
+.vbdg.w{background:#fce0b0;color:#7a4800;}
+
+/* Gender */
+.gc{background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r2);padding:22px;margin-bottom:38px;box-shadow:var(--sh1);}
+.gleg{display:flex;gap:22px;margin-bottom:14px;}
+.gl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--txt);}
+.gld{width:12px;height:12px;border-radius:3px;}
+.gtrack{height:12px;background:rgba(201,77,110,0.1);border-radius:6px;overflow:hidden;margin-bottom:9px;}
+.gfill{height:100%;border-radius:6px;background:linear-gradient(90deg,var(--green2),var(--lime));}
+.gnote{font-size:12.5px;color:var(--txt3);}
+
+/* Itinerary */
+.itin{margin-bottom:38px;}
+.iday{display:flex;gap:20px;margin-bottom:14px;position:relative;}
+.iday::before{content:'';position:absolute;left:19px;top:40px;bottom:-14px;width:2px;background:linear-gradient(to bottom,rgba(77,200,130,0.3),transparent);}
+.iday:last-child::before{display:none;}
+.idn{width:38px;height:38px;border-radius:50%;flex-shrink:0;background:linear-gradient(135deg,var(--lime),var(--green2));color:white;font-family:'Syne',sans-serif;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(77,200,130,0.42);}
+.idc{flex:1;background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r2);padding:15px 18px;box-shadow:var(--sh1);}
+.idt{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:4px;}
+.ids{font-size:12.5px;color:var(--txt3);line-height:1.5;}
+
+/* Carry */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:42px;}
+.ci2{background:var(--s1);border:1px solid var(--bdr);border-radius:var(--r1);padding:11px 14px;display:flex;align-items:center;gap:9px;font-size:13px;color:var(--txt2);font-weight:500;box-shadow:var(--sh1);}
+.cd{width:8px;height:8px;background:linear-gradient(135deg,var(--lime),var(--green2));border-radius:50%;flex-shrink:0;}
+
+/* SIDEBAR */
+.sbi{padding:28px 26px;}
+.sb-strip{background:linear-gradient(135deg,var(--deep),var(--forest));border-radius:var(--r2);padding:20px;margin-bottom:22px;position:relative;overflow:hidden;}
+.sb-strip::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 20%,rgba(77,200,130,0.14) 0%,transparent 55%);}
+.sb-strip::after{content:'⛰';position:absolute;right:-5px;bottom:-8px;font-size:80px;opacity:.06;pointer-events:none;}
+.sb-brand{display:flex;align-items:center;gap:8px;margin-bottom:12px;position:relative;z-index:1;}
+.sb-logo{font-family:'Syne',sans-serif;font-size:13px;font-weight:800;color:var(--lime-lt);}
+.sb-logo-sep{width:1px;height:12px;background:rgba(77,200,130,0.3);}
+.sb-logo-tag{font-size:9px;color:rgba(255,255,255,0.35);letter-spacing:.5px;text-transform:uppercase;}
+.sb-tn{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:white;position:relative;z-index:1;}
+.sb-ts{font-size:12px;color:rgba(255,255,255,0.38);margin-top:3px;position:relative;z-index:1;}
+.sb-pr{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:var(--lime-lt);margin-top:10px;position:relative;z-index:1;}
+.sb-pr sub{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:400;color:rgba(255,255,255,0.3);}
+.sbst{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--txt);margin-bottom:12px;}
+.stabs{display:flex;border-bottom:1px solid var(--bdr);margin-bottom:22px;}
+.stab{flex:1;padding:12px 4px;text-align:center;font-size:12px;font-weight:600;color:var(--txt4);border-bottom:2.5px solid transparent;cursor:default;transition:all .2s;}
+.stab.on{color:var(--green2);border-bottom-color:var(--lime);}
+.stab.dn{color:var(--green2);}
+.bat{border:1.5px solid var(--bdr2);border-radius:var(--r2);padding:14px 15px;margin-bottom:10px;cursor:pointer;background:var(--s1);transition:all .2s;}
+.bat:hover{border-color:var(--lime);}
+.bat.sel{border-color:var(--green2);background:rgba(45,158,90,0.06);box-shadow:0 0 0 3px rgba(45,158,90,0.09);}
+.bdate{font-size:14px;font-weight:600;color:var(--txt);}
+.bsub{font-size:12px;color:var(--txt3);margin-top:3px;}
+.brow{display:flex;justify-content:space-between;align-items:flex-start;}
+.inl{font-size:12.5px;font-weight:600;color:var(--txt2);display:block;margin-bottom:6px;}
+.inp{width:100%;padding:11px 14px;border-radius:var(--r1);border:1.5px solid var(--bdr2);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;background:var(--s1);color:var(--txt);outline:none;transition:all .15s;margin-bottom:12px;}
+.inp:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(77,200,130,0.1);}
+
+/* Escrow glass — green tone */
+.egl{background:rgba(212,244,226,0.6);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(100,210,148,0.5);border-radius:var(--r2);padding:18px;margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,0.85),0 4px 18px rgba(7,26,12,0.06);}
+.egt{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--green1);margin-bottom:14px;display:flex;align-items:center;gap:7px;}
+.es{display:flex;gap:10px;margin-bottom:10px;align-items:flex-start;}
+.es:last-child{margin-bottom:0;}
+.en{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--lime),var(--green2));color:white;font-size:10px;font-weight:800;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Syne',sans-serif;margin-top:1px;}
+.et{font-size:12.5px;color:var(--txt2);line-height:1.5;}
+.et strong{color:var(--green1);font-weight:600;}
+.sumb{background:var(--s2);border:1px solid var(--bdr);border-radius:var(--r2);padding:16px;margin-bottom:16px;}
+.sr{display:flex;justify-content:space-between;font-size:13.5px;color:var(--txt3);padding:5px 0;}
+.sr.tot{border-top:1px solid var(--bdr2);padding-top:12px;margin-top:5px;font-weight:700;color:var(--txt);font-size:15px;}
+.ctab{width:100%;border:none;padding:16px;border-radius:var(--r2);cursor:pointer;background:linear-gradient(135deg,var(--sunrise),var(--sun-dk));color:white;font-family:'Syne',sans-serif;font-size:15px;font-weight:800;box-shadow:0 6px 24px rgba(255,107,53,0.4);transition:all .2s;margin-bottom:10px;}
+.ctab:hover{transform:translateY(-1px);box-shadow:0 8px 32px rgba(255,107,53,0.54);}
+.cn{text-align:center;font-size:11.5px;color:var(--txt4);}
+
+/* ══ CONFIRM ══ */
+.cw{display:flex;flex-direction:column;align-items:center;padding:76px 48px;text-align:center;background:var(--cream);min-height:calc(100vh - 68px);}
+.cicon{width:84px;height:84px;border-radius:50%;margin-bottom:24px;background:linear-gradient(135deg,var(--lime),var(--green2));color:white;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 12px 40px rgba(77,200,130,0.48);animation:pop .5s cubic-bezier(.34,1.56,.64,1);}
+@keyframes pop{from{transform:scale(.4);opacity:0;}to{transform:scale(1);opacity:1;}}
+.ch{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--txt);margin-bottom:8px;}
+.csub{font-size:15px;color:var(--txt3);margin-bottom:40px;}
+.pass{background:linear-gradient(160deg,var(--deep) 0%,var(--forest) 55%,#0e3d1e 100%);border-radius:var(--r4);padding:36px;width:100%;max-width:580px;text-align:left;position:relative;overflow:hidden;box-shadow:var(--sh4);}
+.pass::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 80% 18%,rgba(77,200,130,0.2) 0%,transparent 48%),radial-gradient(ellipse at 14% 82%,rgba(45,158,90,0.12) 0%,transparent 42%);}
+.pi{position:relative;z-index:1;}
+.ph-row{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:22px;}
+.pass-brand{display:flex;flex-direction:column;gap:2px;}
+.pass-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--lime-lt);}
+.pass-tagline{font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:1px;text-transform:uppercase;}
+.ppill{background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.14);padding:5px 14px;border-radius:50px;font-size:10.5px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:.5px;text-transform:uppercase;align-self:flex-start;}
+.ptrip{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;color:white;margin-bottom:5px;}
+.pdates{font-size:14px;color:rgba(255,255,255,0.4);margin-bottom:24px;}
+.pflds{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:20px;}
+.pfl{font-size:10px;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px;}
+.pfv{font-size:13.5px;font-weight:600;color:white;}
+.pdiv{border:none;border-top:1px dashed rgba(255,255,255,0.12);margin:18px 0;}
+.psr{display:flex;justify-content:space-between;align-items:center;}
+.psl{font-size:10.5px;color:rgba(255,255,255,0.28);text-transform:uppercase;letter-spacing:.6px;}
+.psn{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#ffb0a0;margin-top:5px;}
+
+/* ══ PROVIDER ══ */
+.pl{display:grid;grid-template-columns:1fr 380px;min-height:calc(100vh - 68px);}
+.pm{background:var(--cream);}
+.ps{background:linear-gradient(180deg,var(--deep) 0%,var(--forest) 100%);position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;padding:34px 28px;}
+.ph2{background:var(--deep);padding:72px 60px;position:relative;overflow:hidden;}
+.ph2::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 14% 58%,rgba(77,200,130,0.12) 0%,transparent 48%);}
+.ph2::after{content:'⛺';position:absolute;right:60px;top:50%;transform:translateY(-50%);font-size:190px;opacity:.055;pointer-events:none;}
+.phe{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--lime-lt);margin-bottom:10px;position:relative;z-index:1;}
+.pht{font-family:'Syne',sans-serif;font-size:50px;font-weight:800;line-height:1.04;letter-spacing:-.8px;margin-bottom:12px;position:relative;z-index:1;background:linear-gradient(135deg,#ffffff,rgba(255,255,255,0.68));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.phs{font-size:17px;color:rgba(255,255,255,0.38);font-weight:300;position:relative;z-index:1;}
+.pb{padding:46px 60px 64px;}
+.ol{display:flex;flex-direction:column;gap:14px;margin-bottom:34px;}
+.os{display:flex;align-items:flex-start;gap:16px;padding:18px 20px;border-radius:var(--r2);border:1.5px solid;}
+.os.dn{background:rgba(212,244,226,0.6);border-color:rgba(100,210,148,0.5);}
+.os.cr{background:rgba(255,240,220,0.7);border-color:rgba(255,176,100,0.5);}
+.os.lk{background:var(--s1);border-color:var(--bdr);}
+.oi{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.oi.dn{background:linear-gradient(135deg,var(--lime),var(--green2));color:white;}
+.oi.cr{background:linear-gradient(135deg,var(--sunrise),var(--sun-dk));color:white;}
+.oi.lk{background:rgba(45,158,90,0.07);color:var(--txt4);}
+.ot{font-size:15px;font-weight:600;color:var(--txt);}
+.os2{font-size:12.5px;color:var(--txt3);margin-top:3px;}
+.ob{margin-left:auto;flex-shrink:0;align-self:flex-start;padding:4px 12px;border-radius:6px;font-size:10.5px;font-weight:700;text-transform:uppercase;}
+.ob.dn{background:rgba(45,158,90,0.12);color:var(--green1);border:1px solid rgba(45,158,90,0.2);}
+.ob.cr{background:rgba(255,107,53,0.12);color:var(--sun-dk);border:1px solid rgba(255,107,53,0.2);}
+.ob.lk{background:rgba(45,158,90,0.06);color:var(--txt4);}
+.uz{margin-top:14px;border:2px dashed rgba(255,107,53,0.38);border-radius:var(--r2);padding:22px;text-align:center;cursor:pointer;background:rgba(255,107,53,0.02);transition:background .2s;}
+.uz:hover{background:rgba(255,107,53,0.07);}
+.uzt{font-size:14px;font-weight:600;color:var(--sunrise);margin-bottom:4px;}
+.uzs{font-size:12px;color:var(--txt3);}
+.pgb{background:rgba(45,158,90,0.07);border:1px solid var(--bdr2);border-radius:var(--r2);padding:22px;margin-bottom:34px;}
+.pgr{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.pgl{font-size:14px;font-weight:600;color:var(--green2);}
+.pgv{font-size:14px;font-weight:700;color:var(--lime);}
+.pgt{height:10px;background:rgba(45,158,90,0.1);border-radius:5px;overflow:hidden;}
+.pgf{height:100%;background:linear-gradient(90deg,var(--green2),var(--lime));border-radius:5px;width:20%;transition:width .5s;}
+.pgn{font-size:12px;color:var(--txt3);margin-top:8px;}
+.pst{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:rgba(255,255,255,0.38);margin-bottom:14px;text-transform:uppercase;letter-spacing:.6px;}
+.prow{display:flex;justify-content:space-between;font-size:13.5px;color:rgba(255,255,255,0.42);padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.055);}
+.prow.tot{border-bottom:none;border-top:1px solid rgba(77,200,130,0.15);padding-top:14px;margin-top:6px;font-weight:700;color:white;font-size:16px;}
+.pnote{font-size:11.5px;color:rgba(255,255,255,0.24);margin-top:10px;line-height:1.55;}
+.wrow{display:flex;gap:12px;align-items:flex-start;margin-bottom:13px;}
+.wib{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.wt{font-size:13px;color:rgba(255,255,255,0.42);line-height:1.5;}
+.wt strong{color:rgba(255,255,255,0.75);font-weight:600;}
+
+/* ── Video loading state ── */
+.video-loading{
+  position:absolute;inset:0;z-index:5;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--deep),var(--forest));
+  transition:opacity .8s ease;
+}
+.video-loading.hidden{opacity:0;pointer-events:none;}
+.vl-inner{text-align:center;}
+.vl-icon{font-size:48px;animation:float 2s ease-in-out infinite;display:block;margin-bottom:12px;}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.vl-text{font-family:'Syne',sans-serif;font-size:13px;color:rgba(255,255,255,0.5);letter-spacing:1px;text-transform:uppercase;}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══ -->
+<nav>
+  <div class="n-logo" onclick="goNav('discover')">
+    <div class="n-icon"><div class="n-icon-txt">Nx</div></div>
+    <div class="n-brand">
+      <div class="n-name">Nexara</div>
+      <div class="n-tag">Next Adventure Era</div>
+    </div>
+  </div>
+  <div class="n-links">
+    <button class="nb active" id="nt-discover" onclick="goNav('discover')">Discover</button>
+    <button class="nb" id="nt-detail"   onclick="goNav('detail')">Trip Detail</button>
+    <button class="nb" id="nt-booking"  onclick="goNav('booking')">Book Now</button>
+    <button class="nb" id="nt-provider" onclick="goNav('provider')">For Providers</button>
+  </div>
+  <div class="n-right">
+    <button class="n-ghost" onclick="goNav('provider')">List Your Trek</button>
+    <button class="n-cta"   onclick="goNav('booking')">Book an Adventure →</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════
+     DISCOVER
+═══════════════════════════════════════ -->
+<div id="screen-discover" class="screen active">
+  <div class="hero">
+
+    <!-- ══ RIVER RAFTING VIDEO BACKGROUND ══ -->
+    <div class="hero-video-wrap" id="videoWrap">
+      <!-- Primary: YouTube river rafting embed (requires internet) -->
+      <iframe id="ytVideo"
+        src="https://www.youtube.com/embed/3JZ_D3ELwOQ?autoplay=1&mute=1&loop=1&controls=0&playlist=3JZ_D3ELwOQ&rel=0&showinfo=0&modestbranding=1&iv_load_policy=3&playsinline=1&enablejsapi=0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen
+        style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1.6);width:100vw;height:56.25vw;min-height:100%;min-width:177.77vh;border:none;pointer-events:none;"
+        onload="videoLoaded()">
+      </iframe>
+      <!-- Fallback canvas animation shown if video unavailable -->
+      <canvas id="riverCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:none;"></canvas>
+    </div>
+
+    <!-- Video loading shimmer -->
+    <div class="video-loading" id="videoLoading">
+      <div class="vl-inner">
+        <span class="vl-icon">🌊</span>
+        <div class="vl-text">Loading river...</div>
+      </div>
+    </div>
+
+    <!-- Dark green overlay so text is readable -->
+    <div class="hero-overlay"></div>
+    <div class="hero-overlay-btm"></div>
+    <div class="hero-grid"></div>
+
+    <!-- Canvas wave ripple effects on top of video -->
+    <canvas id="waveCanvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;opacity:0.45;"></canvas>
+
+    <div class="hero-bigword">ERA</div>
+
+    <div class="hero-content">
+      <div class="nexara-pill">
+        <div class="np-logo">NEXARA</div>
+        <div class="np-sep"></div>
+        <div class="np-tag">India's Verified Adventure Marketplace</div>
+        <div class="np-dot"></div>
+      </div>
+      <div class="hero-era">✦ Next Adventure Era</div>
+      <h1 class="hero-h1">Discover India's<br><span class="g1">Wildest Adventures</span><br>Verified & Safe.</h1>
+      <p class="hero-p">Every trip <strong>safety-audited.</strong> Every provider <strong>Venture-Vetted.</strong><br>The trust you need to finally go.</p>
+      <div class="hero-search">
+        <input class="hs-in" type="text" placeholder="Search treks, camps, rafting — 'Kedarnath', 'Rishikesh'...">
+        <div class="hs-div"></div>
+        <select class="hs-sel"><option>All Categories</option><option>Trek</option><option>Camping</option><option>Water Sports</option><option>Women-Only</option></select>
+        <button class="hs-btn">Search →</button>
+      </div>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hst"><div class="hst-n">127</div><div class="hst-l">Verified Providers</div></div>
+      <div class="hst"><div class="hst-n">48</div><div class="hst-l">Live Batches Now</div></div>
+      <div class="hst"><div class="hst-n">2.1k</div><div class="hst-l">Active Explorers</div></div>
+    </div>
+  </div>
+
+  <!-- Trust ribbon -->
+  <div class="ribbon">
+    <div class="ri"><div class="ri-ic rg">✓</div>NIM-Certified Guides</div>
+    <div class="ri"><div class="ri-ic rl">🔒</div>Escrow-Protected Payments</div>
+    <div class="ri"><div class="ri-ic rl">📷</div>Geo-Tagged Hygiene Audit</div>
+    <div class="ri"><div class="ri-ic rg">♀</div>Gender-Ratio Transparency</div>
+    <div class="ri"><div class="ri-ic ro">🚨</div>24/7 SOS on Every Trip</div>
+    <div class="ri"><div class="ri-ic rl">🚌</div>Verified Transport</div>
+  </div>
+
+  <div class="disc">
+    <div class="frow">
+      <span class="fl">Filter</span>
+      <button class="chip on" onclick="filt(this,'all')">All Adventures</button>
+      <button class="chip" onclick="filt(this,'trek')">🏔 Treks</button>
+      <button class="chip" onclick="filt(this,'camp')">⛺ Camping</button>
+      <button class="chip" onclick="filt(this,'water')">🌊 Water Sports</button>
+      <button class="chip pk" onclick="filt(this,'pink')">♀ Pink-Check</button>
+    </div>
+    <div class="sh"><div class="st">Trending This Season</div><div class="sc" id="tc">4 adventures found</div></div>
+    <div class="grid" id="cg">
+
+      <div class="tcard" data-t="trek" onclick="goNav('detail')">
+        <div class="ci" style="background:linear-gradient(140deg,#071a0c,#0d4020)">
+          <div class="ci-bg">⛰</div><div class="ci-g"></div>
+          <div class="ci-c">
+            <div class="ci-t" style="background:rgba(77,200,130,0.2);color:#7ee8a8">TREK</div>
+            <div class="ci-title">Kedarnath Base Camp</div>
+            <div class="ci-loc">📍 Gaurikund, Uttarakhand · 4D/3N · 14,000 ft</div>
+          </div>
+        </div>
+        <div class="cb">
+          <div class="pr"><div class="price">₹6,499 <sub>/ person</sub></div><span class="bdg bo">⚡ 5 slots left</span></div>
+          <div><div class="gbl"><span>♀ 65% Female</span><span>Mar 28 → Apr 1</span></div><div class="gb"><div class="gbf" style="width:65%"></div></div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg bg">✓ Venture-Vetted</span><span class="bdg bl">NIM Certified</span><span class="bdg brd">🚨 SOS Ready</span></div>
+          <button class="ccta" onclick="event.stopPropagation();goNav('detail')">View Details & Book →</button>
+        </div>
+      </div>
+
+      <div class="tcard" data-t="trek pink" onclick="goNav('detail')" style="border-color:rgba(201,77,110,0.18)">
+        <div class="ci" style="background:linear-gradient(140deg,#28041a,#6a1030)">
+          <div class="ci-bg" style="color:white">✦</div><div class="ci-g"></div>
+          <div class="ci-c">
+            <div class="ci-t" style="background:rgba(255,255,255,0.15);color:white">♀ WOMEN-ONLY</div>
+            <div class="ci-title">Chopta Chandrashila</div>
+            <div class="ci-loc">📍 Rudraprayag, Uttarakhand · 3D/2N · Female Lead</div>
+          </div>
+        </div>
+        <div class="cb">
+          <div class="pr"><div class="price" style="color:#6b1530">₹4,999 <sub>/ person</sub></div><span class="bdg br">🔥 2 slots left</span></div>
+          <div><div class="gbl"><span style="color:#993556">♀ 100% Female Batch</span><span>Apr 5 → 7</span></div><div class="gb"><div class="gbf" style="width:100%;background:linear-gradient(90deg,#c94d6e,#e87090)"></div></div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg br">♀ Pink-Check</span><span class="bdg br">Female Trek Lead</span><span class="bdg br">Washroom Bus</span></div>
+          <button class="ccta" style="background:linear-gradient(135deg,#6b1530,#993556)" onclick="event.stopPropagation();goNav('detail')">View Details & Book →</button>
+        </div>
+      </div>
+
+      <div class="tcard" data-t="water" onclick="goNav('detail')">
+        <div class="ci" style="background:linear-gradient(140deg,#020e1a,#082848)">
+          <div class="ci-bg">🌊</div><div class="ci-g"></div>
+          <div class="ci-c">
+            <div class="ci-t" style="background:rgba(77,200,130,0.18);color:#7ee8a8">WATER SPORTS</div>
+            <div class="ci-title">Rishikesh White Water Rafting</div>
+            <div class="ci-loc">📍 Rishikesh, Uttarakhand · Full Day · Class III–IV</div>
+          </div>
+        </div>
+        <div class="cb">
+          <div class="pr"><div class="price">₹1,799 <sub>/ person</sub></div><span class="bdg bg">12 slots left</span></div>
+          <div><div class="gbl"><span>♀ 50% Female</span><span>Every Saturday</span></div><div class="gb"><div class="gbf" style="width:50%"></div></div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg bg">✓ Venture-Vetted</span><span class="bdg bl">Safety Gear Incl.</span><span class="bdg brd">🚨 SOS Ready</span></div>
+          <button class="ccta" style="background:linear-gradient(135deg,#1a5c32,#0d3318)" onclick="event.stopPropagation();goNav('detail')">View Details & Book →</button>
+        </div>
+      </div>
+
+      <div class="tcard" data-t="trek camp" onclick="goNav('detail')">
+        <div class="ci" style="background:linear-gradient(140deg,#0e0802,#382008)">
+          <div class="ci-bg">🏕</div><div class="ci-g"></div>
+          <div class="ci-c">
+            <div class="ci-t" style="background:rgba(245,158,11,0.2);color:#fcd070">TREK</div>
+            <div class="ci-title">Hampta Pass Crossing</div>
+            <div class="ci-loc">📍 Manali, Himachal Pradesh · 5D/4N · 14,100 ft</div>
+          </div>
+        </div>
+        <div class="cb">
+          <div class="pr"><div class="price">₹8,999 <sub>/ person</sub></div><span class="bdg bo">⚡ 8 slots left</span></div>
+          <div><div class="gbl"><span>♀ 45% Female</span><span>Jun 10 → 14</span></div><div class="gb"><div class="gbf" style="width:45%"></div></div></div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="bdg bg">✓ Venture-Vetted</span><span class="bdg bl">NIM + WAFA</span><span class="bdg brd">Evac Plan</span></div>
+          <button class="ccta" onclick="event.stopPropagation();goNav('detail')">View Details & Book →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ DETAIL ═══ -->
+<div id="screen-detail" class="screen">
+  <div class="det-layout">
+    <div class="det-main">
+      <div class="det-hero">
+        <button class="back-b" onclick="goNav('discover')">← Back to Discover</button>
+        <div class="det-ey">🏔 Trek · Uttarakhand · HimAdventures Pvt Ltd · 4.8★</div>
+        <h1 class="det-h">Kedarnath<br>Base Camp</h1>
+        <p class="det-pv">Est. 2015 · 312 reviews · 850+ successful trips</p>
+        <div class="det-meta">
+          <div class="dm"><div class="dm-v">4D / 3N</div><div class="dm-l">Duration</div></div>
+          <div class="dm"><div class="dm-v">14,000 ft</div><div class="dm-l">Max Altitude</div></div>
+          <div class="dm"><div class="dm-v">₹6,499</div><div class="dm-l">Per Person</div></div>
+          <div class="dm"><div class="dm-v">Mar 28</div><div class="dm-l">Next Batch</div></div>
+          <div class="dm"><div class="dm-v">5 Left</div><div class="dm-l">Slots</div></div>
+        </div>
+      </div>
+      <div class="det-body">
+        <div class="slbl">🛡 Venture-Vetting Audit Results</div>
+        <div class="vg">
+          <div class="vc g"><div class="vi g">📷</div><div style="flex:1"><div class="vt">Hygiene Audit — Passed</div><div class="vs">Geo-tagged washroom photos · Feb 2026 · Permanent + Portable verified</div></div><div class="vbdg g">Audited</div></div>
+          <div class="vc l"><div class="vi l">🎖</div><div style="flex:1"><div class="vt">NIM Certified Guide</div><div class="vs">Rajesh Negi · Cert #NIM-2024-4821 · Valid Dec 2026</div></div><div class="vbdg l">Pass</div></div>
+          <div class="vc w"><div class="vi w">🚨</div><div style="flex:1"><div class="vt">SOS Protocol Active</div><div class="vs">24/7 Local: +91-94123-XXXXX · Evacuation plan submitted</div></div><div class="vbdg w">Active</div></div>
+          <div class="vc l"><div class="vi l">🚌</div><div style="flex:1"><div class="vt">Vehicle Verified</div><div class="vs">Tempo Traveller · RC verified · Washroom onboard</div></div><div class="vbdg l">Pass</div></div>
+        </div>
+        <div class="slbl">👥 Batch Gender Composition</div>
+        <div class="gc">
+          <div class="gleg"><div class="gl"><div class="gld" style="background:var(--lime)"></div>Female — 65%</div><div class="gl"><div class="gld" style="background:rgba(201,77,110,0.2)"></div><span style="color:var(--txt3);font-weight:400">Male — 35%</span></div></div>
+          <div class="gtrack"><div class="gfill" style="width:65%"></div></div>
+          <div class="gnote">13 female confirmed · 7 male confirmed · 5 slots remaining of 25 total</div>
+        </div>
+        <div class="slbl">📋 Day-Wise Itinerary</div>
+        <div class="itin">
+          <div class="iday"><div class="idn">1</div><div class="idc"><div class="idt">Haridwar → Gaurikund (Base)</div><div class="ids">Overnight bus · Gate 2, 9pm · Arrive Gaurikund 6am · Safety briefing & gear check</div></div></div>
+          <div class="iday"><div class="idn">2</div><div class="idc"><div class="idt">Gaurikund → Kedarnath Base Camp</div><div class="ids">14km trek · 11,700 ft → 14,000 ft · Camp setup · Dinner under the stars</div></div></div>
+          <div class="iday"><div class="idn">3</div><div class="idc"><div class="idt">Acclimatization + Temple Visit</div><div class="ids">Morning Kedarnath Temple darshan · Afternoon rest · Campfire evening</div></div></div>
+          <div class="iday"><div class="idn" style="background:linear-gradient(135deg,var(--forest),var(--deep))">4</div><div class="idc"><div class="idt">Descent + Return to Haridwar</div><div class="ids">Early morning descent · Gaurikund noon · Bus 2pm · Haridwar 8pm</div></div></div>
+        </div>
+        <div class="slbl">🎒 What to Carry</div>
+        <div class="cgrid">
+          <div class="ci2"><span class="cd"></span>Warm jacket (−5°C)</div>
+          <div class="ci2"><span class="cd"></span>Trekking poles</div>
+          <div class="ci2"><span class="cd"></span>Water bottle 2L</div>
+          <div class="ci2"><span class="cd"></span>Sunscreen SPF 50+</div>
+          <div class="ci2"><span class="cd"></span>Govt ID (mandatory)</div>
+          <div class="ci2"><span class="cd"></span>Personal first aid</div>
+          <div class="ci2"><span class="cd"></span>Woollen socks × 3</div>
+          <div class="ci2"><span class="cd"></span>Windproof jacket</div>
+          <div class="ci2"><span class="cd"></span>Power bank</div>
+        </div>
+      </div>
+    </div>
+    <!-- Sidebar -->
+    <div class="det-sb">
+      <div class="sbi">
+        <div class="sb-strip">
+          <div class="sb-brand"><div class="sb-logo">Nexara</div><div class="sb-logo-sep"></div><div class="sb-logo-tag">Next Adventure Era</div></div>
+          <div class="sb-tn">Kedarnath Base Camp</div>
+          <div class="sb-ts">HimAdventures · Uttarakhand · 4D/3N</div>
+          <div class="sb-pr">₹6,499 <sub>/ person</sub></div>
+        </div>
+        <div class="stabs" id="dstabs">
+          <div class="stab dn" id="dst1">✓ Batch</div>
+          <div class="stab on" id="dst2">Details</div>
+          <div class="stab"    id="dst3">Payment</div>
+        </div>
+        <div id="dsc1">
+          <div class="sbst">Choose a departure batch</div>
+          <div class="bat sel" onclick="selB(this)"><div class="brow"><div><div class="bdate">Mar 28 – Apr 1, 2026</div><div class="bsub">5 slots left · 65% Female</div></div><div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--green2)">₹6,499</div><span class="bdg bo" style="margin-top:5px;display:inline-flex">Filling fast</span></div></div></div>
+          <div class="bat" onclick="selB(this)"><div class="brow"><div><div class="bdate">Apr 18 – Apr 22, 2026</div><div class="bsub">12 slots left · 50% Female</div></div><div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">₹6,499</div><span class="bdg bg" style="margin-top:5px;display:inline-flex">Available</span></div></div></div>
+          <div class="bat" onclick="selB(this)"><div class="brow"><div><div class="bdate">May 10 – May 14, 2026</div><div class="bsub">20 slots left · 40% Female</div></div><div style="text-align:right"><div style="font-family:'Syne',sans-serif;font-weight:700;font-size:15px">₹6,499</div><span class="bdg bg" style="margin-top:5px;display:inline-flex">Available</span></div></div></div>
+          <button class="ctab" onclick="goD(2)">Continue to Details →</button>
+          <div class="cn">🔒 Escrow-secured · Free cancellation 7+ days prior</div>
+        </div>
+        <div id="dsc2" style="display:none">
+          <div class="sbst">Traveller details</div>
+          <label class="inl">Full name (as on Govt ID)</label><input type="text" class="inp" placeholder="Priya Sharma">
+          <label class="inl">Mobile number</label><input type="tel" class="inp" placeholder="+91 98765 43210">
+          <label class="inl">Emergency contact</label><input type="text" class="inp" placeholder="Name & number">
+          <label class="inl">Number of travellers</label>
+          <select class="inp" onchange="upd(this.value)"><option value="1">1 Traveller — ₹6,499</option><option value="2">2 Travellers — ₹12,998</option><option value="3">3 Travellers — ₹19,497</option></select>
+          <button class="ctab" onclick="goD(3)">Continue to Payment →</button>
+        </div>
+        <div id="dsc3" style="display:none">
+          <div class="sbst">Order summary</div>
+          <div class="sumb">
+            <div class="sr"><span>Kedarnath Base Camp × 1</span><span>₹6,499</span></div>
+            <div class="sr"><span>GST (5%)</span><span>₹325</span></div>
+            <div class="sr"><span>Platform fee</span><span>₹99</span></div>
+            <div class="sr tot"><span>Total payable</span><span id="dtot">₹6,923</span></div>
+          </div>
+          <div class="egl">
+            <div class="egt">🔒 Nexara Escrow — How it works</div>
+            <div class="es"><div class="en">1</div><div class="et"><strong>You pay Nexara.</strong> 100% held securely — provider gets nothing upfront.</div></div>
+            <div class="es"><div class="en">2</div><div class="et"><strong>Trip starts.</strong> 24hr window to raise a Safety or Hygiene dispute.</div></div>
+            <div class="es"><div class="en">3</div><div class="et"><strong>Provider gets paid</strong> 24hrs after start — only if no dispute raised.</div></div>
+          </div>
+          <button class="ctab" onclick="goNav('booking')">Pay ₹6,923 via Razorpay 🔒</button>
+          <div class="cn">WhatsApp confirmation · Nexara Expedition Pass instantly</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ CONFIRM ═══ -->
+<div id="screen-booking" class="screen">
+  <div class="cw">
+    <div class="cicon">✓</div>
+    <h2 class="ch">Adventure Confirmed!</h2>
+    <p class="csub">WhatsApp confirmation sent · Your Nexara Expedition Pass is below</p>
+    <div class="pass">
+      <div class="pi">
+        <div class="ph-row">
+          <div class="pass-brand"><div class="pass-name">Nexara</div><div class="pass-tagline">Next Adventure Era</div></div>
+          <div class="ppill">Expedition Pass</div>
+        </div>
+        <div class="ptrip">Kedarnath Base Camp</div>
+        <div class="pdates">March 28 – April 1, 2026 · HimAdventures Pvt Ltd</div>
+        <div class="pflds">
+          <div><div class="pfl">Booking ID</div><div class="pfv" style="font-family:monospace;font-size:12.5px">NX-2026-KED-0421</div></div>
+          <div><div class="pfl">Meeting Point</div><div class="pfv">Haridwar Rly Stn Gate 2</div></div>
+          <div><div class="pfl">Departure</div><div class="pfv">Mar 28 · 9:00 PM</div></div>
+        </div>
+        <hr class="pdiv">
+        <div class="psr">
+          <div><div class="psl">Emergency SOS — 24/7 Active</div><div class="psn">📞 +91-94123-XXXXX</div></div>
+          <div style="background:white;border-radius:10px;padding:9px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;width:68px;height:68px;flex-shrink:0">
+            <div style="background:#071a0c;border-radius:2px"></div><div style="background:#071a0c;border-radius:2px"></div><div style="background:white;border-radius:2px"></div><div style="background:#071a0c;border-radius:2px"></div>
+            <div style="background:white;border-radius:2px"></div><div style="background:#071a0c;border-radius:2px"></div><div style="background:#071a0c;border-radius:2px"></div><div style="background:white;border-radius:2px"></div>
+            <div style="background:#071a0c;border-radius:2px"></div><div style="background:white;border-radius:2px"></div><div style="background:#071a0c;border-radius:2px"></div><div style="background:#071a0c;border-radius:2px"></div>
+            <div style="background:#071a0c;border-radius:2px"></div><div style="background:#071a0c;border-radius:2px"></div><div style="background:white;border-radius:2px"></div><div style="background:#071a0c;border-radius:2px"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;margin-top:28px">
+      <button onclick="goNav('discover')" style="padding:14px 28px;border-radius:14px;border:1.5px solid var(--bdr2);background:var(--s1);color:var(--txt2);font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .2s" onmouseover="this.style.borderColor='var(--lime)'" onmouseout="this.style.borderColor='var(--bdr2)'">← Explore More</button>
+      <button onclick="goNav('detail')" style="padding:14px 28px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--sunrise),var(--sun-dk));color:white;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(255,107,53,.38)">View Trip Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ PROVIDER ═══ -->
+<div id="screen-provider" class="screen">
+  <div class="pl">
+    <div class="pm">
+      <div class="ph2">
+        <div class="phe">For Adventure Service Providers</div>
+        <h2 class="pht">Venture-Vetting<br>Engine</h2>
+        <p class="phs">Get verified. Get discovered. Get paid on time — every time.</p>
+      </div>
+      <div class="pb">
+        <div class="slbl">Onboarding Checklist — 5 Steps to Go Live on Nexara</div>
+        <div class="ol">
+          <div class="os dn"><div class="oi dn">✓</div><div style="flex:1"><div class="ot">Business Registration</div><div class="os2">GST Certificate + Trade License · Verified by Nexara admin</div></div><div class="ob dn">Verified</div></div>
+          <div class="os cr"><div class="oi cr">📷</div><div style="flex:1"><div class="ot">Hygiene Documentation — Action Required</div><div class="os2">Upload geo-tagged washroom photos for all trail facilities</div><div class="uz"><div class="uzt">+ Click to upload geo-tagged photos</div><div class="uzs">Permanent / Portable / Dry Pit · Min 3 photos</div></div></div><div class="ob cr">Pending</div></div>
+          <div class="os lk"><div class="oi lk">🎖</div><div style="flex:1"><div class="ot">Guide Certification</div><div class="os2">Upload NIM / WAFA / equivalent certifications</div></div><div class="ob lk">Locked</div></div>
+          <div class="os lk"><div class="oi lk">🚨</div><div style="flex:1"><div class="ot">SOS Protocol & Emergency Plan</div><div class="os2">Submit evacuation plan + activate 24/7 local emergency number</div></div><div class="ob lk">Locked</div></div>
+          <div class="os lk"><div class="oi lk">🚌</div><div style="flex:1"><div class="ot">Vehicle Verification</div><div class="os2">Upload RC + vehicle photos · Flag washroom bus</div></div><div class="ob lk">Locked</div></div>
+        </div>
+        <div class="pgb">
+          <div class="pgr"><span class="pgl">Onboarding Progress</span><span class="pgv">1 of 5</span></div>
+          <div class="pgt"><div class="pgf"></div></div>
+          <div class="pgn">Complete all 5 steps to earn the Nexara Venture-Vetted badge and go live</div>
+        </div>
+      </div>
+    </div>
+    <div class="ps">
+      <div style="margin-bottom:24px">
+        <div class="pst">Your Payout Model</div>
+        <div class="prow"><span>Booking amount / traveller</span><span>₹6,499</span></div>
+        <div class="prow"><span>Nexara platform fee (8%)</span><span style="color:#ff9a72">−₹520</span></div>
+        <div class="prow tot"><span>Your payout</span><span>₹5,979</span></div>
+        <div class="pnote">Released 24hrs after trip start · Razorpay Route · Direct to your bank</div>
+      </div>
+      <div style="margin-bottom:22px">
+        <div class="pst">Why join Nexara?</div>
+        <div class="wrow"><div class="wib" style="background:rgba(255,107,53,0.15)">📈</div><div class="wt"><strong>2,100+ verified explorers</strong> ready to book your trips</div></div>
+        <div class="wrow"><div class="wib" style="background:rgba(77,200,130,0.15)">💳</div><div class="wt"><strong>Guaranteed payments</strong> via Escrow — always get paid</div></div>
+        <div class="wrow"><div class="wib" style="background:rgba(45,158,90,0.15)">🏅</div><div class="wt"><strong>Nexara Verified badge</strong> sets you apart instantly</div></div>
+        <div class="wrow"><div class="wib" style="background:rgba(77,200,130,0.15)">📊</div><div class="wt"><strong>Provider dashboard</strong> — batches, bookings, payouts</div></div>
+        <div class="wrow"><div class="wib" style="background:rgba(201,77,110,0.15)">♀</div><div class="wt"><strong>Pink-Check visibility</strong> — solo female travel market</div></div>
+      </div>
+      <button class="ctab">Start Onboarding →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ══ NAVIGATION ══ */
+var ds = 1;
+function goNav(s){
+  document.querySelectorAll('.screen').forEach(function(e){e.classList.remove('active');});
+  document.querySelectorAll('.nb').forEach(function(e){e.classList.remove('active');});
+  document.getElementById('screen-'+s).classList.add('active');
+  var t = document.getElementById('nt-'+s);
+  if(t) t.classList.add('active');
+  window.scrollTo(0,0);
+}
+function filt(btn,type){
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('on');});
+  btn.classList.add('on');
+  var cards = document.querySelectorAll('#cg .tcard');
+  var n = 0;
+  cards.forEach(function(c){
+    var show = type==='all'||(type==='pink'?c.dataset.t.indexOf('pink')>=0:c.dataset.t.indexOf(type)>=0);
+    c.style.display = show?'flex':'none';
+    if(show) n++;
+  });
+  document.getElementById('tc').textContent = n+' adventure'+(n!==1?'s':'')+' found';
+}
+function selB(el){
+  document.querySelectorAll('.bat').forEach(function(b){b.classList.remove('sel');});
+  el.classList.add('sel');
+}
+function goD(n){
+  document.getElementById('dsc'+ds).style.display='none';
+  document.getElementById('dsc'+n).style.display='block';
+  var l=['Batch','Details','Payment'];
+  for(var i=1;i<=3;i++){
+    var t=document.getElementById('dst'+i);
+    if(i<n){t.className='stab dn';t.textContent='✓ '+l[i-1];}
+    else if(i===n){t.className='stab on';t.textContent=l[i-1];}
+    else{t.className='stab';t.textContent=l[i-1];}
+  }
+  ds=n;
+}
+function upd(v){
+  var b=[6499,12998,19497],g=[325,650,975];
+  var i=parseInt(v)-1;
+  var el=document.getElementById('dtot');
+  if(el) el.textContent='₹'+(b[i]+g[i]+99).toLocaleString('en-IN');
+}
+
+/* ══ VIDEO HANDLING ══ */
+var videoOk = false;
+function videoLoaded(){
+  videoOk = true;
+  setTimeout(function(){
+    var vl = document.getElementById('videoLoading');
+    if(vl) vl.classList.add('hidden');
+  }, 1200);
+}
+/* If video doesn't load in 4s, show canvas fallback */
+setTimeout(function(){
+  if(!videoOk){
+    var vl = document.getElementById('videoLoading');
+    if(vl) vl.classList.add('hidden');
+    var yt = document.getElementById('ytVideo');
+    if(yt) yt.style.display = 'none';
+    var cv = document.getElementById('riverCanvas');
+    if(cv){
+      cv.style.display = 'block';
+      startCanvasFallback(cv);
+    }
+    /* make wave canvas more visible as main animation */
+    var wc = document.getElementById('waveCanvas');
+    if(wc) wc.style.opacity = '0.9';
+  }
+}, 4000);
+
+/* ══ WAVE RIPPLE CANVAS (always runs as overlay) ══ */
+(function(){
+  var canvas = document.getElementById('waveCanvas');
+  if(!canvas) return;
+  var ctx = canvas.getContext('2d');
+  var W, H, t = 0;
+  function resize(){
+    var hero = canvas.parentElement;
+    W = canvas.width  = hero.offsetWidth;
+    H = canvas.height = hero.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var waves = [];
+  for(var i=0;i<12;i++){
+    waves.push({
+      yFrac:  0.5 + Math.random()*0.45,
+      amp:    4 + Math.random()*12,
+      freq:   0.005 + Math.random()*0.015,
+      speed:  0.3 + Math.random()*1.2,
+      phase:  Math.random()*Math.PI*2,
+      alpha:  0.06 + Math.random()*0.18,
+      thick:  1 + Math.random()*3,
+    });
+  }
+
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    waves.forEach(function(w){
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(77,200,130,'+(w.alpha)+')';
+      ctx.lineWidth = w.thick;
+      ctx.globalAlpha = w.alpha;
+      var yBase = H * w.yFrac;
+      for(var x=0;x<=W;x+=4){
+        var y = yBase
+          + w.amp * Math.sin(x*w.freq + t*w.speed + w.phase)
+          + w.amp * 0.35 * Math.sin(x*w.freq*2.4 + t*w.speed*0.8);
+        if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    });
+    /* floating foam dots */
+    for(var f=0;f<8;f++){
+      var fx = ((t*55 + f*130) % (W+40)) - 20;
+      var fy = H*(0.52 + f*0.05) + 5*Math.sin(t*0.8+f);
+      ctx.globalAlpha = 0.18 + 0.1*Math.sin(t+f);
+      ctx.fillStyle = 'rgba(184,240,208,1)';
+      ctx.beginPath();
+      ctx.arc(fx, fy, 2+Math.sin(t*1.2+f)*1.2, 0, Math.PI*2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    t += 0.016;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+
+/* ══ CANVAS FALLBACK (full river scene if video fails) ══ */
+function startCanvasFallback(canvas){
+  var ctx = canvas.getContext('2d');
+  var W, H, t = 0;
+  function resize(){
+    var hero = canvas.parentElement;
+    W = canvas.width  = hero.offsetWidth;
+    H = canvas.height = hero.offsetHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  var waves = [];
+  for(var i=0;i<16;i++){
+    waves.push({
+      yFrac: 0.38 + Math.random()*0.55,
+      amp:   3 + Math.random()*14, freq:  0.004 + Math.random()*0.018,
+      speed: 0.4 + Math.random()*1.4, phase: Math.random()*Math.PI*2,
+      alpha: 0.1 + Math.random()*0.28, thick: 1 + Math.random()*3.5,
+    });
+  }
+  var bubbles = [];
+  for(var b=0;b<50;b++){
+    bubbles.push({x:Math.random()*1920,y:400+Math.random()*400,r:1+Math.random()*4,vx:1.5+Math.random()*3,vy:-.3+Math.random()*.6,alpha:.3+Math.random()*.5,life:Math.random()*120,maxLife:80+Math.random()*120});
+  }
+  function drawBg(){
+    var g = ctx.createLinearGradient(0,0,0,H);
+    g.addColorStop(0,'rgba(7,26,12,1)');
+    g.addColorStop(0.4,'rgba(13,51,24,0.95)');
+    g.addColorStop(0.6,'rgba(10,40,20,0.98)');
+    g.addColorStop(1,'rgba(7,20,10,1)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,W,H);
+  }
+  function drawMountains(){
+    ctx.fillStyle='rgba(5,20,10,0.95)';
+    ctx.beginPath();ctx.moveTo(0,H*0.46);
+    var pts=[[0,.42],[.07,.28],[.14,.38],[.2,.2],[.27,.33],[.34,.17],[.41,.29],[.48,.19],[.55,.31],[.62,.14],[.69,.27],[.76,.18],[.83,.30],[.9,.23],[.96,.34],[1,.26],[1,.46]];
+    pts.forEach(function(p){ctx.lineTo(p[0]*W,p[1]*H);});
+    ctx.closePath();ctx.fill();
+    ctx.fillStyle='rgba(7,45,20,0.88)';
+    ctx.beginPath();ctx.moveTo(0,H*.48);
+    for(var x=0;x<=W;x+=20){
+      ctx.lineTo(x,H*(0.36+0.06*Math.sin(x*.035+1.2)));
+      ctx.lineTo(x+10,H*.48);
+    }
+    ctx.lineTo(W,H*.48);ctx.closePath();ctx.fill();
+  }
+  function drawRiver(){
+    var rY=H*.46;
+    var g=ctx.createLinearGradient(0,rY,0,H);
+    g.addColorStop(0,'rgba(13,80,40,.95)');
+    g.addColorStop(.3,'rgba(10,60,30,.98)');
+    g.addColorStop(1,'rgba(7,26,12,1)');
+    ctx.fillStyle=g;
+    ctx.beginPath();ctx.moveTo(0,rY);
+    for(var x=0;x<=W;x+=6){
+      var y=rY+6*Math.sin(x*.018+t*.6)+3*Math.sin(x*.035+t*.9);
+      ctx.lineTo(x,y);
+    }
+    ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+  }
+  function loop(){
+    ctx.clearRect(0,0,W,H);
+    drawBg();drawMountains();drawRiver();
+    waves.forEach(function(w){
+      ctx.beginPath();
+      ctx.strokeStyle='rgba(77,200,130,'+w.alpha+')';
+      ctx.lineWidth=w.thick;ctx.globalAlpha=w.alpha;
+      var yB=H*w.yFrac;
+      for(var x=0;x<=W;x+=3){
+        var y=yB+w.amp*Math.sin(x*w.freq+t*w.speed+w.phase);
+        if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.stroke();ctx.globalAlpha=1;
+    });
+    bubbles.forEach(function(b){
+      b.x+=b.vx;b.y+=b.vy;b.life++;
+      var fade=b.life<10?b.life/10:b.life>b.maxLife-15?(b.maxLife-b.life)/15:1;
+      ctx.globalAlpha=b.alpha*fade;
+      ctx.fillStyle='rgba(184,240,208,1)';
+      ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();
+      ctx.globalAlpha=1;
+      if(b.life>=b.maxLife||b.x>W+20){b.x=-10;b.y=H*.46+Math.random()*(H*.5);b.life=0;}
+    });
+    /* raft */
+    var raftX=((t*45)%(W+200))-100;
+    var raftY=H*.62+6*Math.sin(t*.8);
+    ctx.save();ctx.translate(raftX,raftY);ctx.rotate(.08*Math.sin(t*.5));
+    ctx.fillStyle='rgba(255,107,53,0.9)';
+    ctx.beginPath();ctx.roundRect(-45,-8,90,16,8);ctx.fill();
+    ctx.fillStyle='rgba(200,60,10,0.95)';
+    ctx.beginPath();ctx.roundRect(-44,-7,88,5,5);ctx.fill();
+    /* person */
+    ctx.fillStyle='rgba(255,107,53,0.95)';ctx.beginPath();ctx.arc(0,-18,6,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(50,150,80,0.9)';ctx.beginPath();ctx.roundRect(-5,-14,10,12,3);ctx.fill();
+    /* oar */
+    ctx.strokeStyle='rgba(255,200,100,0.85)';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(-3,-8);ctx.lineTo(-3+Math.cos(-.5+.5*Math.sin(t*1.4))*30,-8+Math.sin(-.5+.5*Math.sin(t*1.4))*30);ctx.stroke();
+    ctx.restore();
+    t+=.016;requestAnimationFrame(loop);
+  }
+  loop();
+}
+</script>
+</body>
+</html>
